@@ -1,0 +1,35 @@
+
+/* Excel import panel */
+.import-panel {
+  margin: 20px 0;
+  padding: 18px;
+  border: 1px solid #dbe3ef;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+.import-panel h3 { margin-top: 0; }
+.import-panel input[type="file"] { margin: 8px 0 14px; }
+.import-confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 12px 0;
+  font-weight: 500;
+}
+.import-confirm input { margin-top: 4px; flex-shrink: 0; }
+.import-preview {
+  margin: 12px 0;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.import-preview p { margin: 6px 0; }
+.import-sample ul { margin: 8px 0; padding-left: 22px; }
+.help-text { color: #64748b; font-size: 13px; }
+.warning { color: #9a3412; }
+.success { color: #166534; }
+@media (max-width: 600px) {
+  .import-panel { padding: 14px; }
+}

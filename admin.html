@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Church Admin | CSI St. Peter's Church Pazhaveli</title>
+  <link rel="stylesheet" href="admin.css?v=20261014-4">
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>CSI St. Peter's Church</h1>
+      <p>Pazhaveli · Administration</p>
+    </div>
+    <nav class="sidebar-nav" aria-label="Church administration navigation">
+      <a class="sidebar-link" href="#dashboard" data-home-link>⌂ <span>Home | Dashboard</span></a>
+      <button type="button" class="sidebar-link" data-tab="familySection">▣ <span>People | Families</span></button>
+      <button type="button" class="sidebar-link" data-tab="memberSection">♙ <span>Members | உறுப்பினர்கள்</span></button>
+      <button type="button" class="sidebar-link" data-tab="accountsSection">▦ <span>Accounts | கணக்குகள்</span></button>
+      <div class="sidebar-caption">ACCOUNTS</div>
+      <button type="button" class="sidebar-link sidebar-sub-link" data-tab="accountsSection" data-account-tab="serviceCollectionPanel">◉ <span>Service Collections</span></button>
+      <button type="button" class="sidebar-link sidebar-sub-link" data-tab="accountsSection" data-account-tab="monthlyCardsPanel">▤ <span>Monthly Cards</span></button>
+      <button type="button" class="sidebar-link sidebar-sub-link" data-tab="accountsSection" data-account-tab="otherTransactionsPanel">₹ <span>General Accounts</span></button>
+    </nav>
+    <button id="signOutBtn" class="secondary" hidden>Sign out</button>
+  </header>
+
+  <main class="container">
+    <section id="loginPanel" class="panel">
+      <h2>Administrator Sign-in</h2>
+      <p>Sign in using your authorized church account.</p>
+      <form id="loginForm">
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="username" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password"
+               autocomplete="current-password" required>
+
+        <button type="submit">Sign in</button>
+      </form>
+      <p id="loginMessage" class="message" role="status"></p>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="welcome panel">
+        <div>
+          <h2>Church Admin Dashboard</h2>
+          <p id="userInfo"></p>
+        </div>
+        <span class="role-tag" id="roleTag"></span>
+      </div>
+      <!-- Dashboard Summary Cards -->
+      <section class="dashboard-stats" aria-label="Church summary">
+
+        <article class="stat-card">
+          <div class="stat-icon">🏠</div>
+          <div>
+            <p>Total Families</p>
+            <h3 id="dashboardFamilyCount">0</h3>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div>
+            <p>Total Members</p>
+            <h3 id="dashboardMemberCount">0</h3>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon">↗</div>
+          <div>
+            <p>Current Month Income</p>
+            <h3 id="dashboardMonthlyIncome">₹0.00</h3>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon">↘</div>
+          <div>
+            <p>Current Month Expenses</p>
+            <h3 id="dashboardMonthlyExpenses">₹0.00</h3>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon">⛪</div>
+          <div>
+            <p>Service Collections This Month</p>
+            <h3 id="dashboardServiceCollections">₹0.00</h3>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon">🗓️</div>
+          <div>
+            <p>Monthly Cards This Month</p>
+            <h3 id="dashboardMonthlyCards">₹0.00</h3>
+          </div>
+        </article>
+
+      </section>
+      <!-- End Dashboard Summary Cards -->
+      <p id="status" class="message" role="status" aria-live="polite"></p>
+
+      <nav class="tabs" aria-label="Admin sections">
+  <button type="button" data-tab="familySection">Family Members · குடும்பங்கள்</button>
+  <button type="button" data-tab="memberSection">Members · உறுப்பினர்கள்</button>
+  <button type="button" data-tab="accountsSection">Accounts · கணக்குகள்</button>
+</nav>
+
+      <section id="familySection" class="tab panel">
+        <h2>Family Management</h2>
+        <p>Create a family before registering its members.</p>
+
+        <section id="importPanel" class="import-panel">
+          <h3>Import Families & Members from Excel</h3>
+          <p>Use your Excel columns: S.No, F.NO, English, Tamil, Gender. Review the preview before importing.</p>
+          <label for="familyExcelFile">Choose Excel file (.xlsx or .xls)</label>
+          <input id="familyExcelFile" type="file" accept=".xlsx,.xls">
+          <label class="import-confirm">
+            <input id="confirmFirstPersonHead" type="checkbox">
+            I confirm the first person listed under each F.NO can be used as the Family Head.
+          </label>
+          <div id="importPreview" class="import-preview" aria-live="polite">
+            <p>Choose your Excel file to preview it.</p>
+          </div>
+          <button type="button" id="importExcelBtn" disabled>Import New Families & Members</button>
+          <p class="help-text">Existing records are not overwritten. Rows with blank F.NO are skipped and should be corrected in Excel before importing.</p>
+        </section>
+
+        <form id="familyForm">
+          <label for="familyNumber">Family Number</label>
+          <input id="familyNumber" placeholder="Example: F001"
+                 maxlength="30" required>
+
+          <label for="familyName">Family Name (optional)</label>
+          <input id="familyName" maxlength="100">
+
+          <label for="familyHead">Family Head</label>
+          <input id="familyHead" maxlength="120" required>
+
+          <label for="familyPhone">Contact Number</label>
+          <input id="familyPhone" type="tel" maxlength="25">
+
+          <label for="familyAddress">Address</label>
+          <textarea id="familyAddress" rows="2" maxlength="500"></textarea>
+
+          <button type="submit" id="saveFamilyBtn">Save Family</button>
+        </form>
+
+        <hr>
+        <label for="familySearch">Search families</label>
+        <input id="familySearch" placeholder="Family number, name, or head">
+        <div id="familyList" class="record-list"></div>
+      </section>
+
+      <section id="memberSection" class="tab panel" hidden>
+        <h2>Church Member Management</h2>
+
+        <form id="memberForm">
+          <label for="memberNumber">Member Number</label>
+          <input id="memberNumber" placeholder="Example: M001"
+                 maxlength="30" required>
+
+          <label for="memberFamily">Family Number</label>
+          <select id="memberFamily" required>
+            <option value="">Select a family</option>
+          </select>
+
+          <label for="memberName">Member Name</label>
+          <input id="memberName" maxlength="120" required>
+
+          <label for="memberPhone">Phone Number</label>
+          <input id="memberPhone" type="tel" maxlength="25">
+
+          <label for="memberAddress">Address (optional)</label>
+          <textarea id="memberAddress" rows="2" maxlength="500"></textarea>
+
+          <div class="date-grid">
+            <div>
+              <label for="baptismDate">Baptism Date</label>
+              <input id="baptismDate" type="date">
+            </div>
+            <div>
+              <label for="communionDate">First Communion Date</label>
+              <input id="communionDate" type="date">
+            </div>
+            <div>
+              <label for="birthdayDate">Birthday Date</label>
+              <input id="birthdayDate" type="date">
+            </div>
+            <div>
+              <label for="weddingDate">Wedding Date</label>
+              <input id="weddingDate" type="date">
+            </div>
+          </div>
+
+          <label for="memberStatus">Member Status</label>
+          <select id="memberStatus" required>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+
+          <button type="submit" id="saveMemberBtn">Save Member</button>
+        </form>
+
+        <hr>
+        <label for="memberSearch">Search members</label>
+        <input id="memberSearch"
+               placeholder="Name, member number, or family number">
+
+        <label for="memberFilterFamily">Filter by Family Number</label>
+        <select id="memberFilterFamily">
+          <option value="">All families</option>
+        </select>
+
+        <div id="memberList" class="record-list"></div>
+      </section>
+    
+<section id="accountsSection" class="tab panel" hidden>
+  <h2>Accounts · கணக்குகள்</h2>
+  <p>Service collections and member-wise monthly cards are recorded separately.</p>
+  <nav class="tabs account-tabs" aria-label="Account sections">
+    <button type="button" data-account-tab="serviceCollectionPanel" class="active" aria-current="page">Service Collections · ஆராதனை காணிக்கை</button>
+    <button type="button" data-account-tab="monthlyCardsPanel">Monthly Cards · மாதாந்திர அட்டைகள்</button>
+    <button type="button" data-account-tab="otherTransactionsPanel">Other Income & Expenses</button>
+  </nav>
+
+  <section id="serviceCollectionPanel" class="account-panel">
+    <h3 id="serviceFormHeading">Add Service Collection</h3>
+    <form id="serviceCollectionForm">
+      <input id="serviceRecordId" type="hidden">
+      <label for="serviceDate">Service Date</label><input id="serviceDate" type="date" required>
+      <label for="serviceType">Service Type</label>
+      <select id="serviceType" required><option value="regular">Regular Service</option><option value="special">Special Service</option></select>
+      <label for="serviceName">Service Name / Occasion (optional)</label><input id="serviceName" maxlength="120" placeholder="Christmas, Good Friday, weekday service...">
+      <label for="servicePerson">Service Person Name</label><input id="servicePerson" maxlength="120" required>
+      <div class="date-grid">
+        <div><label for="offering1">1st காணிக்கை (₹)</label><input id="offering1" type="number" min="0" step="0.01" value="0" required></div>
+        <div><label for="offering2">2nd காணிக்கை (₹)</label><input id="offering2" type="number" min="0" step="0.01" value="0" required></div>
+        <div><label for="offeringFwo">FWO (₹)</label><input id="offeringFwo" type="number" min="0" step="0.01" value="0" required></div>
+        <div><label for="offeringThothira">தோத்திரக் காணிக்கை (₹)</label><input id="offeringThothira" type="number" min="0" step="0.01" value="0" required></div>
+        <div><label for="offeringEla">ஏலக் காணிக்கை (₹)</label><input id="offeringEla" type="number" min="0" step="0.01" value="0" required></div>
+      </div>
+      <p class="total-preview">Total Collection: <strong id="serviceTotalPreview">₹0.00</strong></p>
+      <label for="serviceRemarks">Remarks (optional)</label><textarea id="serviceRemarks" rows="2" maxlength="500"></textarea>
+      <button type="submit" id="saveServiceCollectionBtn">Save Service Collection</button>
+      <button type="button" id="cancelServiceEditBtn" class="secondary" hidden>Cancel Edit</button>
+    </form>
+    <hr>
+    <h3>Service Collection Records</h3>
+    <div class="date-grid"><div><label for="serviceFrom">From Date</label><input id="serviceFrom" type="date"></div><div><label for="serviceTo">To Date</label><input id="serviceTo" type="date"></div></div>
+    <label for="serviceSearch">Search date, service, or service person</label><input id="serviceSearch" placeholder="Search collections...">
+    <button type="button" id="exportServicesBtn" class="secondary">Export Service Collections CSV</button>
+    <div id="serviceCollectionList" class="record-list"></div>
+  </section>
+
+  <section id="monthlyCardsPanel" class="account-panel" hidden>
+    <h3 id="monthlyCardHeading">Add / Edit Monthly Card</h3>
+    <p>One card per individual member per month. If a member pays more than once in a category, update that category to the combined total.</p>
+    <form id="monthlyCardForm">
+      <label for="monthlyMember">Individual Member</label><select id="monthlyMember" required><option value="">Select member</option></select>
+      <label for="monthlyFamilyDisplay">Family</label><input id="monthlyFamilyDisplay" readonly placeholder="Auto-filled from member">
+      <div class="date-grid"><div><label for="monthlyMonth">Month</label><select id="monthlyMonth" required></select></div><div><label for="monthlyYear">Year</label><select id="monthlyYear" required></select></div></div>
+      <div id="monthlyCategoryFields" class="monthly-category-fields"></div>
+      <p class="total-preview">Monthly Card Total: <strong id="monthlyCardTotal">₹0.00</strong></p>
+      <label for="monthlyRemarks">Remarks (optional)</label><textarea id="monthlyRemarks" rows="2" maxlength="500"></textarea>
+      <button type="submit" id="saveMonthlyCardBtn">Save Monthly Card</button>
+      <button type="button" id="clearMonthlyCardBtn" class="secondary">Clear Form</button>
+    </form>
+    <hr>
+    <h3>Monthly Card Records</h3>
+    <div class="date-grid"><div><label for="monthlyFilterMonth">Month</label><select id="monthlyFilterMonth"></select></div><div><label for="monthlyFilterYear">Year</label><select id="monthlyFilterYear"></select></div></div>
+    <label for="monthlyCardSearch">Search member, member number, or family number</label><input id="monthlyCardSearch" placeholder="Search monthly cards...">
+    <button type="button" id="exportMonthlyCardsBtn" class="secondary">Export Monthly Cards CSV</button>
+    <div id="monthlyCardSummary" class="summary-grid"></div>
+    <div id="monthlyCardList" class="record-list"></div>
+  </section>
+
+  <section id="otherTransactionsPanel" class="account-panel" hidden>
+    <h3>Other Bank Income & Expenses</h3>
+    <p>Existing general bank transactions are preserved here, separate from service collections and monthly cards.</p>
+    <h4>Record Transaction</h4>
+    <form id="transactionForm">
+      <label for="transactionDate">Transaction Date</label><input id="transactionDate" type="date" required>
+      <label for="transactionType">Transaction Type</label><select id="transactionType" required><option value="income">Income</option><option value="expense">Paid Expense</option></select>
+      <label for="transactionCategory">Category</label><select id="transactionCategory" required></select>
+      <label for="otherCategory">Other category (optional)</label><input id="otherCategory" maxlength="100" placeholder="Enter another category if needed">
+      <label for="transactionDescription">Description / Notes</label><textarea id="transactionDescription" rows="2" maxlength="500" required></textarea>
+      <label for="transactionAmount">Amount (₹)</label><input id="transactionAmount" type="number" min="0.01" step="0.01" required>
+      <button type="submit" id="saveTransactionBtn">Save Transaction</button>
+    </form>
+    <hr><h4>Income & Expense Summary</h4>
+    <div class="date-grid"><div><label for="reportFrom">From Date</label><input id="reportFrom" type="date"></div><div><label for="reportTo">To Date</label><input id="reportTo" type="date"></div></div>
+    <button type="button" id="filterTransactionsBtn">Calculate Summary</button>
+    <div class="summary-grid"><div class="summary-card"><span>Total Income</span><strong id="totalIncome">₹0.00</strong></div><div class="summary-card"><span>Total Expenses</span><strong id="totalExpenses">₹0.00</strong></div><div class="summary-card"><span>Net Balance</span><strong id="netBalance">₹0.00</strong></div></div>
+    <h4>Transactions</h4><div id="transactionList" class="record-list"></div>
+  </section>
+</section>
+    </section>
+  </main>
+
+  <footer>
+    CSI St. Peter's Church, Pazhaveli
+  </footer>
+
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
